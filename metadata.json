@@ -1,0 +1,6 @@
+{
+  "name": "Mask Reveal Hero",
+  "description": "An interactive hero banner featuring a smooth custom hover mask and fade reveal effect between dual cinematic videos.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
