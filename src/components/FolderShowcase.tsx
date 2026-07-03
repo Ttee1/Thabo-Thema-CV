@@ -12,7 +12,7 @@ interface CardItem {
   image?: string;
 }
 
-export default function FolderShowcase() {
+export default function FolderShowcase({ onOpenPortfolio }: { onOpenPortfolio?: (projectId?: string) => void }) {
   const [isHovered, setIsHovered] = useState(false);
   const [hoveredCardId, setHoveredCardId] = useState<number | null>(null);
 
@@ -173,8 +173,8 @@ export default function FolderShowcase() {
             Hover over the floating physical folder component to open the storage drawer and fan out Thabo's selected design case cards. Experience responsive skeuomorphic layering.
           </p>
 
-          <div className="flex items-center gap-4 pt-1">
-            <div className="flex items-center gap-2 text-[10px] font-mono text-[#151516] tracking-wider uppercase font-bold bg-black/5 px-2.5 py-1 rounded-full border border-black/5">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-4 pt-1">
+            <div className="flex items-center gap-2 text-[10px] font-mono text-[#151516] tracking-wider uppercase font-bold bg-black/5 px-2.5 py-1 rounded-full border border-black/5 w-fit">
               <Eye className="w-3.5 h-3.5 text-[#C48C4A]" />
               <span>Fluid Interaction</span>
             </div>
@@ -183,6 +183,19 @@ export default function FolderShowcase() {
               <ArrowUpRight className="w-3 h-3 text-[#C48C4A]" />
             </div>
           </div>
+
+          {onOpenPortfolio && (
+            <div className="pt-2">
+              <button 
+                type="button"
+                onClick={() => onOpenPortfolio()}
+                className="group flex items-center gap-2.5 bg-black hover:bg-[#C48C4A] text-white hover:text-black font-bold uppercase tracking-[0.2em] text-[10px] py-3.5 px-6 rounded-none transition-all outline-none border-none cursor-pointer shadow-lg hover:shadow-[#C48C4A]/20"
+              >
+                <span>Launch Portfolio</span>
+                <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+              </button>
+            </div>
+          )}
         </div>
 
         {/* Right Side: The Centerpiece Floating Folder Component */}
@@ -280,10 +293,16 @@ export default function FolderShowcase() {
             </motion.a>
 
             {/* Card 3: Right Fanned Card */}
-            <motion.a 
-              href={cards[2].link}
-              target="_blank"
-              rel="noopener noreferrer"
+            <motion.button 
+              type="button"
+              onClick={(e) => {
+                e.preventDefault();
+                if (onOpenPortfolio) {
+                  onOpenPortfolio("frio");
+                } else if (cards[2].link) {
+                  window.open(cards[2].link, "_blank", "noopener,noreferrer");
+                }
+              }}
               onMouseEnter={() => setHoveredCardId(3)}
               onMouseLeave={() => setHoveredCardId(null)}
               className={`absolute bottom-20 w-[174px] aspect-[4/3] bg-gradient-to-br ${cards[2].color} rounded-2xl p-3.5 border border-white/5 shadow-[0_12px_28px_rgba(0,0,0,0.35)] flex flex-col justify-between text-left cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#C48C4A] ${isHovered ? 'pointer-events-auto' : 'pointer-events-none'}`}
@@ -320,7 +339,7 @@ export default function FolderShowcase() {
                   {cards[2].category}
                 </p>
               </div>
-            </motion.a>
+            </motion.button>
 
             {/* Card 2: Centerpiece Highlight Card */}
             <motion.a 

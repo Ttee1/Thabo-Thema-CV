@@ -28,7 +28,7 @@ interface Experience {
   references: { name: string; contact: string; email?: string }[];
 }
 
-export default function CreativeCV() {
+export default function CreativeCV({ onOpenPortfolio }: { onOpenPortfolio?: (projectId?: string) => void }) {
   const [activeTab, setActiveTab] = useState<'experience' | 'skills' | 'achievements'>('experience');
   const [activeExpIndex, setActiveExpIndex] = useState<number>(0);
   const [copiedText, setCopiedText] = useState<string | null>(null);
@@ -635,7 +635,7 @@ export default function CreativeCV() {
 
             {/* Interactive Showcase Folder (Aceternity UI Pro Style) */}
             <div className="mt-12">
-              <FolderShowcase />
+              <FolderShowcase onOpenPortfolio={onOpenPortfolio} />
             </div>
 
           </motion.div>

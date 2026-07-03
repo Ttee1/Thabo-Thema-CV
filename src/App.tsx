@@ -28,6 +28,7 @@ import { MaskConfig, MaskType } from './types';
 import VideoHero from './components/VideoHero';
 import CreativeCV from './components/CreativeCV';
 import BackgroundMusic from './components/BackgroundMusic';
+import PortfolioPage from './components/PortfolioPage';
 import { PRESETS, Preset } from './utils/presets';
 
 export default function App() {
@@ -51,6 +52,8 @@ export default function App() {
   // Active hover indicator & telemetry
   const [isHovered, setIsHovered] = useState<boolean>(false);
   const [telemetry, setTelemetry] = useState({ x: 0, y: 0, pctX: 50, pctY: 50 });
+  const [isPortfolioOpen, setIsPortfolioOpen] = useState<boolean>(false);
+  const [selectedPortfolioProject, setSelectedPortfolioProject] = useState<string | null>(null);
 
   // Custom Typography Header controllers
   const [titleText, setTitleText] = useState("Sculpting Creative Design & Immersive Dimensions");
@@ -103,7 +106,16 @@ export default function App() {
           >
             Creative Burn
           </button>
-
+          <button 
+            type="button"
+            onClick={() => {
+              setIsPortfolioOpen(true);
+              setSelectedPortfolioProject(null);
+            }}
+            className="hover:text-white cursor-pointer transition-colors bg-transparent border-none p-0 uppercase tracking-widest text-[11px] font-bold outline-none text-[#C48C4A] hover:text-white"
+          >
+            Portfolio
+          </button>
         </div>
         <button className="px-5 py-2 border border-white text-[10px] font-bold uppercase tracking-[0.2em] bg-transparent hover:bg-white hover:text-black transition-all rounded-none cursor-pointer">
           Inquiry
@@ -128,7 +140,10 @@ export default function App() {
         />
 
         {/* Dynamic & Creative Interactive Professional CV Deck */}
-        <CreativeCV />
+        <CreativeCV onOpenPortfolio={(projectId) => {
+          setIsPortfolioOpen(true);
+          setSelectedPortfolioProject(projectId || null);
+        }} />
 
       </main>
 
@@ -148,6 +163,18 @@ export default function App() {
 
       {/* Floating Ambient Background Music Controller */}
       <BackgroundMusic />
+
+      <AnimatePresence>
+        {isPortfolioOpen && (
+          <PortfolioPage 
+            onClose={() => {
+              setIsPortfolioOpen(false);
+              setSelectedPortfolioProject(null);
+            }} 
+            initialProjectId={selectedPortfolioProject}
+          />
+        )}
+      </AnimatePresence>
     </div>
   );
 }
